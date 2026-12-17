@@ -288,6 +288,24 @@ document.getElementById("form-sincerate").addEventListener("submit", async (e) =
   }, 3500);
 });
 
+let eventoInstalacion = null;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  eventoInstalacion = e;
+  const btnInstalar = document.getElementById("btn-instalar-pwa");
+  if (btnInstalar) btnInstalar.classList.remove("oculto");
+});
+
+async function instalarPWA() {
+  if (!eventoInstalacion) return;
+  eventoInstalacion.prompt();
+  const { outcome } = await eventoInstalacion.userChoice;
+  if (outcome === "accepted") {
+    document.getElementById("btn-instalar-pwa").classList.add("oculto");
+  }
+  eventoInstalacion = null;
+}
 
 
 iniciar();
