@@ -1,4 +1,4 @@
-const CACHE_NAME = "jandevpy-v1";
+const CACHE_NAME = "jandevpy-v3";
 const ARCHIVOS = [
   "./",
   "./index.html",
@@ -6,7 +6,8 @@ const ARCHIVOS = [
   "./app.js",
   "./lecciones.js",
   "./manifest.json",
-  "./icon.png",
+  "./icon-192.png",
+  "./icon-512.png",
   "./cartita.png"
 ];
 
@@ -27,9 +28,7 @@ self.addEventListener("activate", (e) => {
 });
 
 self.addEventListener("fetch", (e) => {
-  // No cachear los envíos de cartitas a Web3Forms
   if (e.request.method !== "GET") return;
-
   e.respondWith(
     fetch(e.request)
       .then((res) => {
