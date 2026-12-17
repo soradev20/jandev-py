@@ -82,3 +82,12 @@ textarea { width: 100%; background: #0d0b14; color: #6ee7b7; font-family: monosp
   0%, 100% { transform: translateY(0px) rotate(-3deg); }
   50% { transform: translateY(-12px) rotate(3deg); }
 }
+
+.btn-instalar { background: linear-gradient(135deg, #059669, #10b981); color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35); }
+/* Oculta el botón de instalar automáticamente cuando ya se abrió como app instalada */
+@media (display-mode: standalone) {
+  #btn-instalar-pwa {
+    display: none !important;
+  }
+}
+
