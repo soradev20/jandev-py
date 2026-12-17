@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Jandev'Py</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="theme-color" content="#7c3aed">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR SIEMPRE VISIBLE -->
+  <header>
+    <div class="top-brand">
+      <button id="btn-home" class="btn-mini" onclick="mostrarVista('inicio')">🏠 Inicio</button>
+      <span class="rango-pill" id="rango-actual">🥉 Aspirante</span>
+    </div>
+    <div class="stats">
+      <span id="nivel">Nivel 1</span>
+      <div class="xp-bar"><div id="xp-fill"></div></div>
+      <span id="xp-text">0 XP</span>
+    </div>
+  </header>
+
+  <!-- VISTA 1: MENÚ PRINCIPAL (HOME) -->
+  <section id="vista-inicio" class="vista">
+    <div class="hero-card">
+      <img src="icon.png" alt="Logo Jandev'Py" class="app-logo">
+      <h1 class="brand-title">Jandev'Py</h1>
+      <p class="slogan">"No se trata de saberlo todo desde el inicio, sino de avanzar a tu propio ritmo, un paso a la vez."</p>
+    </div>
+
+    <div class="menu-botones">
+      <button class="btn-principal" onclick="mostrarVista('mapa')">
+        🗺️ Mapa de Aprendizaje
+        <span>Explora tus mundos y sube de rango</span>
+      </button>
+
+      <button class="btn-secundario" onclick="abrirLeccionActual()">
+        ⚡ Continuar donde lo dejaste
+      </button>
+
+      <button class="btn-carta" onclick="mostrarVista('carta')">
+        💌 Para ti
+        <span>Una dedicatoria especial hecha para ti</span>
+      </button>
+            <button class="btn-sincerate" onclick="mostrarVista('sincerate')">
+        📝 Sincérate
+        <span>Cuéntame qué te gustó, qué se te dificultó o tus dudas</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- VISTA 2: MAPA DE MUNDOS Y RANGOS -->
+  <section id="vista-mapa" class="vista oculto">
+    <h2 class="sec-title">🗺️ Tu Camino de Desarrolladora</h2>
+    <p class="sec-sub">Completa cada mundo y supera su evaluación final para ascender de rango.</p>
+    <div id="contenedor-mapa"></div>
+  </section>
+
+  <!-- VISTA 3: CARTA "PARA TI" -->
+  <section id="vista-carta" class="vista oculto">
+    <div class="carta-box">
+      <h2>💌 Para ti, mi amada Janeth</h2>
+      <p>Hice <strong>Jandev'Py</strong> desde cero pensando únicamente en ti, por todo lo que sé que eres capaz de lograr, y no quiero únicamente darte ánimos o porras, quiero formar parte de tu aprendizaje, y ayudarte a salir adelante en esto.</p>
+      <p>Quería demostrarte que programar no es cosa de matemáticas complejas o de tener un talento innato, sino de entender la lógica paso a paso y aprender a tu propio ritmo, sin límites de tiempo ni presiones mi amor lindo.</p>
+      <p>Noté cómo te frustraba que en esas aplicaciones no te decían en qué estabas fallando, y por eso <strong>Jandev'Py</strong> es exclusivamente para ti.</p>
+      <p>Un espacio en donde puedas aprender sin presión ni miedo a equivocarte, desde lo más bajito hasta lo más avanzado, donde no hay nada más que tú, donde se reconoce tu esfuerzo y tu progreso como es debido mi niña preciosa.</p>
+      <p>Pero no estás sola en este camino, pues como puedes ver en el menú principal, no solo te explico paso a paso cómo hacer cada código, sino también tienes un apartado donde puedas comentarme qué te dificulta más, el apartado <strong>Sincerate</strong>.</p>
+      <p>No tienes que dudar de ti, y está bien si tienes dudas en algo, actualizaré constantemente esta aplicación para que puedas aprender a tu ritmo, como un videojuego divertido donde tienes rango, y así animarte más.</p>
+      <p>Quiero que conforme vayas avanzando, puedas ver tu progreso y sentirte orgullosa de ti misma, capaz de lograr todo lo que te propongas, porque <strong>Jandev'Py</strong>, eres tú...</p>
+      <p class="firma">Con amor: tu nuv panzonini peruanini<br><span>Tu programador favorito</span></p>
+      <button class="btn-principal" onclick="mostrarVista('mapa')">Empezar mi aventura 🚀</button>
+    </div>
+  </section>
+
+    <!-- VISTA: SINCÉRATE (BUZÓN DIRECTO) -->
+  <section id="vista-sincerate" class="vista oculto">
+    <div class="carta-box">
+      <h2>📝 Sincérate conmigo</h2>
+      <p class="sec-sub">Este espacio es tuyo. Cuéntame cómo vas sintiendo las lecciones para ir mejorando la app contigo:</p>
+
+      <form id="form-sincerate" class="form-buzon">
+        <label>¿Sobre qué tema o lección quieres contarme?</label>
+        <input type="text" id="input-tema" placeholder="Ej. Lección 14 de if/else o en general" required>
+
+        <label>¿Cómo te sentiste?</label>
+        <select id="input-animo">
+          <option value="<3 Me encantó / Súper fácil"><3 Me encantó / Súper fácil</option>
+          <option value=":D Todo bien, avanzando">:D Todo bien, avanzando</option>
+          <option value=":p Tengo una duda pequeña">:p Tengo una duda pequeña</option>
+          <option value=":c Me costó un poco / Me frustré">:c Me costó un poco / Me frustré</option>
+        </select>
+
+        <label>Tu mensaje, dudas o sugerencias:</label>
+        <textarea id="input-mensaje" rows="5" placeholder="Escribe aquí con total confianza..." required></textarea>
+
+        <button type="submit" class="btn-principal" id="btn-enviar-carta">Enviar cartita 💌</button>
+      </form>
+
+      <!-- Animación de envío con tu imagen cartita.png -->
+      <div id="estado-envio" class="envio-anim oculto">
+        <img src="cartita.png" alt="Enviando cartita" class="cartita-flotante">
+        <p id="texto-envio">Enviando tu cartita...</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- VISTA 4: ZONA DE LECCIÓN / PRÁCTICA -->
+  <section id="vista-estudio" class="vista oculto">
+    <nav class="nav-lecciones">
+      <button id="btn-anterior" onclick="irAnterior()">⬅ Anterior</button>
+      <button class="btn-mapa-mini" onclick="mostrarVista('mapa')">🗺️ Mapa</button>
+      <span id="indicador-leccion">1 / 22</span>
+      <button id="btn-siguiente" onclick="irSiguiente()">Siguiente ➡</button>
+    </nav>
+
+    <div class="card">
+      <div class="card-top">
+        <span id="badge-tipo" class="badge">Pseudocódigo</span>
+        <span id="estado-completado" class="badge-ok oculto">✅ Completada</span>
+      </div>
+      <h2 id="titulo-leccion">Cargando...</h2>
+      <p id="teoria"></p>
+      <div class="reto-box">
+        <strong>Tu reto:</strong>
+        <p id="instruccion"></p>
+      </div>
+    </div>
+
+    <div id="modo-opciones" class="oculto">
+      <div id="lista-opciones" class="opciones-grid"></div>
+    </div>
+
+    <div id="modo-codigo" class="editor-container oculto">
+      <textarea id="codigo" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6"></textarea>
+      
+      <div class="quick-keys">
+        <button type="button" onclick="insertar('    ')">Tab</button>
+        <button type="button" onclick="insertar('&quot;')">"</button>
+        <button type="button" onclick="insertar('(')">(</button>
+        <button type="button" onclick="insertar(')')">)</button>
+        <button type="button" onclick="insertar(':')">:</button>
+        <button type="button" onclick="insertar('=')">=</button>
+        <button type="button" onclick="insertar('{')">{</button>
+        <button type="button" onclick="insertar('}')">}</button>
+        <button type="button" onclick="insertar('&gt;')">&gt;</button>
+        <button type="button" onclick="insertar('&lt;')">&lt;</button>
+      </div>
+
+      <button id="btn-ejecutar">Comprobar código ▶</button>
+    </div>
+
+    <div id="feedback" class="oculto"></div>
+  </section>
+
+  <script src="lecciones.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
+
+</body>
+</html>
